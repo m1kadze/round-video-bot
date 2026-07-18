@@ -1,0 +1,86 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "welcome"
+msgstr "<b>👋 Hi!</b> I turn regular videos into round video messages.\n\nSend a video or choose an action below."
+
+msgid "menu_convert"
+msgstr "🎬 Create a round video"
+
+msgid "menu_language"
+msgstr "🌐 Language"
+
+msgid "menu_help"
+msgstr "ℹ️ How it works"
+
+msgid "prompt_video"
+msgstr "<b>🎬 Send a video</b>\n\nI will center-crop it to a square and send a round video. You can also send it as a file."
+
+msgid "help"
+msgstr "<b>ℹ️ How it works</b>\n\n1. Send a video.\n2. Receive a round video.\n3. Optionally tap “Add an ending” and send a second clip.\n\nVideos and video files up to {max_mb} MB are supported."
+
+msgid "choose_language"
+msgstr "<b>🌐 Choose a language</b>"
+
+msgid "language_saved"
+msgstr "✅ Interface language: English."
+
+msgid "back"
+msgstr "◀️ Back"
+
+msgid "cancel"
+msgstr "✖️ Cancel"
+
+msgid "cancelled"
+msgstr "Action cancelled. Choose what to do next."
+
+msgid "processing"
+msgstr "<b>⏳ Processing the video…</b>\nIt may take a little while."
+
+msgid "busy"
+msgstr "⏳ I am still processing the previous video. Please wait for the result."
+
+msgid "downloading"
+msgstr "<b>📥 Downloading the video…</b>"
+
+msgid "ready"
+msgstr "<b>✅ Done!</b> Here is your round video."
+
+msgid "ready_multiple"
+msgstr "<b>✅ Done!</b> Your video was sent as {count} round messages."
+
+msgid "add_ending"
+msgstr "➕ Add an ending"
+
+msgid "new_video"
+msgstr "🎬 New video"
+
+msgid "ending_prompt"
+msgstr "<b>➕ Send the ending video</b>\n\nIt will be appended to the round video you just created."
+
+msgid "joining"
+msgstr "<b>✂️ Joining the videos…</b>\nPreparing the final round video."
+
+msgid "joined"
+msgstr "<b>✅ Done!</b> The ending has been added."
+
+msgid "joined_multiple"
+msgstr "<b>✅ Done!</b> The final video was sent as {count} round messages."
+
+
+msgid "too_large"
+msgstr "⚠️ The video is too large for Telegram Bot API. Maximum: {max_mb} MB."
+
+msgid "not_video"
+msgstr "⚠️ Please send a video file or tap “Cancel”."
+
+msgid "processing_error"
+msgstr "⚠️ I could not process this video. Try another MP4/MOV file or a shorter clip."
+
+msgid "job_expired"
+msgstr "⌛ The time to add an ending has expired. Send a new video."
+
+msgid "unexpected"
+msgstr "⚠️ Something went wrong. Please try again."

@@ -1,0 +1,86 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+
+msgid "welcome"
+msgstr "<b>👋 Привет!</b> Я превращаю обычные видео в круглые видео-сообщения.\n\nОтправьте видео или выберите действие ниже."
+
+msgid "menu_convert"
+msgstr "🎬 Создать кружок"
+
+msgid "menu_language"
+msgstr "🌐 Язык"
+
+msgid "menu_help"
+msgstr "ℹ️ Как это работает"
+
+msgid "prompt_video"
+msgstr "<b>🎬 Отправьте видео</b>\n\nЯ обрежу его по центру до квадрата и пришлю кружок. Можно прислать видео как файл."
+
+msgid "help"
+msgstr "<b>ℹ️ Как это работает</b>\n\n1. Отправьте видео.\n2. Получите готовый кружок.\n3. При желании нажмите «Добавить концовку» и пришлите второй ролик.\n\nПоддерживаются видео и видео-файлы до {max_mb} МБ."
+
+msgid "choose_language"
+msgstr "<b>🌐 Выберите язык</b>"
+
+msgid "language_saved"
+msgstr "✅ Язык интерфейса: русский."
+
+msgid "back"
+msgstr "◀️ Назад"
+
+msgid "cancel"
+msgstr "✖️ Отмена"
+
+msgid "cancelled"
+msgstr "Действие отменено. Выберите следующий шаг."
+
+msgid "processing"
+msgstr "<b>⏳ Обрабатываю видео…</b>\nЭто может занять немного времени."
+
+msgid "busy"
+msgstr "⏳ Предыдущее видео ещё обрабатывается. Дождитесь результата."
+
+msgid "downloading"
+msgstr "<b>📥 Скачиваю видео…</b>"
+
+msgid "ready"
+msgstr "<b>✅ Готово!</b> Вот ваш кружок."
+
+msgid "ready_multiple"
+msgstr "<b>✅ Готово!</b> Видео отправлено {count} кружками."
+
+msgid "add_ending"
+msgstr "➕ Добавить концовку"
+
+msgid "new_video"
+msgstr "🎬 Новое видео"
+
+msgid "ending_prompt"
+msgstr "<b>➕ Отправьте видео для концовки</b>\n\nОно будет добавлено в конец уже созданного кружка."
+
+msgid "joining"
+msgstr "<b>✂️ Склеиваю видео…</b>\nПодготавливаю финальный кружок."
+
+msgid "joined"
+msgstr "<b>✅ Готово!</b> Концовка добавлена."
+
+msgid "joined_multiple"
+msgstr "<b>✅ Готово!</b> Итоговое видео отправлено {count} кружками."
+
+
+msgid "too_large"
+msgstr "⚠️ Видео слишком большое для Telegram Bot API. Максимум: {max_mb} МБ."
+
+msgid "not_video"
+msgstr "⚠️ Нужен видеофайл. Отправьте видео или нажмите «Отмена»."
+
+msgid "processing_error"
+msgstr "⚠️ Не удалось обработать это видео. Попробуйте другой файл в MP4/MOV или более короткий ролик."
+
+msgid "job_expired"
+msgstr "⌛ Время для добавления концовки истекло. Отправьте новое видео."
+
+msgid "unexpected"
+msgstr "⚠️ Что-то пошло не так. Попробуйте ещё раз."

@@ -1,152 +1,88 @@
-<div align="center">
+<p>
+  <picture>
+    <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="./docs/cover-mobile-dark.svg">
+    <source media="(max-width: 700px)" srcset="./docs/cover-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./docs/cover-dark.svg">
+    <img width="100%" src="./docs/cover-light.svg" alt="Round Video Bot — Кружки из видео для Telegram">
+  </picture>
+</p>
 
-# 🎬 Round Video Bot
+**Round Video Bot** превращает видео из галереи в кружки Telegram. Бот обрезает кадр по центру без растяжения. Если забыли что-то сказать, пришлите второй ролик — бот добавит его в конец записи.
 
-[![Python](https://img.shields.io/badge/python-3.10%2B-blue?style=flat&logo=python&logoColor=white)](https://www.python.org/)
-[![aiogram](https://img.shields.io/badge/aiogram-3.30.0-2CA5E0?style=flat&logo=telegram)](https://aiogram.dev/)
-[![SQLite](https://img.shields.io/badge/SQLite-aiosqlite-003B57?style=flat&logo=sqlite&logoColor=white)](https://github.com/omnilib/aiosqlite)
-[![FFmpeg](https://img.shields.io/badge/FFmpeg-video%20processing-007808?style=flat&logo=ffmpeg&logoColor=white)](https://ffmpeg.org/)
+## Как это работает
 
-Telegram-бот, который превращает обычные видео в круглые видео-сообщения. После первого результата можно добавить отдельную концовку — бот подготовит оба ролика и склеит их в один кружок.
+1. Откройте чат и отправьте `/start`. Выберите **Создать кружок** или сразу отправьте ролик из галереи, файл с видео или готовый кружок.
+2. Получите результат. Длинную запись бот разделит на части до минуты и отправит их по порядку.
+3. Нажмите **Добавить концовку** под последним кружком и пришлите второе видео. Бот заново отправит всю запись с концовкой.
 
-</div>
+> К выступлению на 50 секунд добавили 20 секунд с ответом на вопрос. Бот пришлёт два кружка длиной **60 и 10 секунд**. Если остаток короче трёх секунд, бот его пропустит.
 
----
+При первом запуске бот выбирает язык по настройкам Telegram. Команда `/language` переключает интерфейс между русским и английским, а `/help` открывает справку.
 
-## Возможности
-
-- создание кружков из видео, видеофайлов и уже готовых video notes;
-- центральный crop без растяжения, размер 480×480, кодеки H.264/AAC;
-- автоматическое деление роликов длиннее 60 секунд на последовательные кружки;
-- добавление второго ролика в качестве концовки;
-- inline-кнопки, отмена действий и возврат в меню;
-- русский и английский интерфейс с автоматическим определением языка на `/start`;
-- локализация через `aiogram[i18n]` и GNU gettext;
-- SQLite для предпочтений пользователя и временных заданий;
-- автоматическая очистка исходников после истечения TTL;
-- запуск через Docker Compose или локально.
-
----
-
-## Быстрый старт
-
-**Требуется:** Python 3.10–3.14 и FFmpeg для локального запуска. Для Docker FFmpeg уже включён в образ.
+## Запуск
 
 ```bash
-git clone https://github.com/your-username/round-video-bot.git
+git clone https://github.com/m1kadze/round-video-bot.git
 cd round-video-bot
 cp .env.example .env
 ```
 
-Укажите токен от [@BotFather](https://t.me/BotFather) в `.env`:
+В файле `.env` укажите токен от [@BotFather](https://t.me/BotFather) в переменной `BOT_TOKEN`. Остальные значения из [образца](.env.example) можно оставить без изменений.
 
-```dotenv
-BOT_TOKEN=123456789:replace_me
-```
+### Docker Compose
+
+Образ уже содержит Python, FFmpeg и FFprobe.
 
 ```bash
-# Docker (рекомендуется)
-docker compose up --build -d
+docker compose up -d --build
 docker compose logs -f bot
+```
 
-# или локально
+[Compose](docker-compose.yml) хранит базу и рабочие файлы в томе `bot-data`. Для контейнера он задаёт пути `/app/data/bot.sqlite3` и `/app/data/work` независимо от значений в `.env`.
+
+### Локально
+
+Установите Python 3.11–3.14 и [FFmpeg](https://ffmpeg.org/download.html) с поддержкой `libx264`. Убедитесь, что команды `ffmpeg` и `ffprobe` доступны в терминале.
+
+```bash
 python -m venv .venv
-pip install -e ".[dev]"
+source .venv/bin/activate
+python -m pip install -e .
 python main.py
 ```
 
-Для Windows PowerShell перед локальным запуском активируйте окружение:
+В Windows PowerShell замените команду `source` на `.\.venv\Scripts\Activate.ps1`.
 
-```powershell
-.venv\Scripts\Activate.ps1
-Copy-Item .env.example .env
+## Настройки
+
+| Переменная | По умолчанию | Назначение |
+| --- | --- | --- |
+| `BOT_TOKEN` | Обязательна | Токен Telegram-бота |
+| `MAX_INPUT_MB` | `20` | Лимит размера каждого входного файла в МБ. Максимум 20 МБ |
+| `VIDEO_NOTE_SIZE` | `480` | Сторона квадратного кадра в пикселях |
+| `JOB_TTL_MINUTES` | `60` | Сколько минут доступно добавление концовки |
+| `DATABASE_PATH` | `data/bot.sqlite3` | База SQLite с языками пользователей и заданиями |
+| `WORKDIR` | `data/work` | Каталог временных видео |
+| `LOG_LEVEL` | `INFO` | Уровень логирования |
+
+Бот удаляет оригинал после обработки и временно сохраняет подготовленный ролик для склейки. После успешного добавления концовки он удаляет и эту копию. Раз в 10 минут бот проверяет, у каких заданий истёк срок хранения, и очищает их файлы.
+
+## Разработка
+
+[Обработчики aiogram](src/round_video_bot/routers) отвечают за меню и приём файлов. [Видеосервис](src/round_video_bot/services/ffmpeg.py) готовит MP4 с H.264 и AAC при 30 кадрах/с. К видео без звука он добавляет дорожку с тишиной, чтобы склейка работала и с озвученными роликами. [Слой хранения](src/round_video_bot/database.py) работает с SQLite через aiosqlite.
+
+Для проверки кода установите зависимости разработки в активное окружение.
+
+```bash
+python -m pip install -e ".[dev]"
+ruff format --check .
+ruff check .
 ```
 
----
-
-## Настройка
-
-| Переменная | Обязательна | По умолчанию | Описание |
-| --- | --- | --- | --- |
-| `BOT_TOKEN` | ✅ | — | токен бота от @BotFather |
-| `DATABASE_PATH` | — | `data/bot.sqlite3` | путь к SQLite-базе |
-| `WORKDIR` | — | `data/work` | каталог временных видео |
-| `MAX_INPUT_MB` | — | `20` | максимальный размер исходного видео для облачного Bot API |
-| `VIDEO_NOTE_SIZE` | — | `480` | сторона кружка в пикселях |
-| `JOB_TTL_MINUTES` | — | `60` | время, за которое можно добавить концовку |
-| `LOG_LEVEL` | — | `INFO` | уровень логирования |
-
-Облачный Telegram Bot API позволяет боту скачивать файлы до 20 МБ. Для обработки более крупных исходников нужен [локальный Bot API server](https://core.telegram.org/bots/api#using-a-local-bot-api-server), который снимает это ограничение.
-
----
-
-## Использование
-
-1. Откройте бота и отправьте `/start`.
-2. Нажмите **🎬 Создать кружок** или сразу отправьте видео.
-3. Получите готовый кружок.
-4. Нажмите **➕ Добавить концовку**, если нужно склеить его со вторым видео.
-
-Бот принимает обычные видео, video notes и документы с MIME-типом `video/*`. Ограничение на размер настраивается через `MAX_INPUT_MB`.
-
-### Команды
-
-| Команда | Действие |
-| --- | --- |
-| `/start` | открыть главное меню и определить язык |
-| `/help` | показать краткую справку |
-| `/language` | выбрать русский или английский |
-
----
-
-## Структура проекта
-
-```text
-src/round_video_bot/
-├── main.py                 # Инициализация зависимостей и запуск polling
-├── config.py               # Настройки из .env
-├── database.py             # Репозиторий SQLite на aiosqlite
-├── i18n.py                 # Middleware для gettext и языка пользователя
-├── keyboards.py            # Inline-клавиатуры
-├── states.py               # FSM-состояния сценария видео
-├── locales/                # Переводы ru/en (.po и .mo)
-├── routers/
-│   ├── menu.py             # /start, меню, язык и отмена
-│   └── video.py            # Получение, обработка и склейка видео
-└── services/
-    ├── ffmpeg.py           # FFmpeg/FFprobe
-    └── files.py            # Очистка временных файлов
-```
-
----
-
-## Локализация
-
-Переводы находятся в `src/round_video_bot/locales`. После изменения `.po`-файлов пересоберите бинарные каталоги:
+После изменения [переводов](src/round_video_bot/locales) соберите каталоги gettext.
 
 ```bash
 pybabel compile --directory src/round_video_bot/locales --domain messages
 ```
 
----
-
-## Проверка
-
-```bash
-ruff check .
-pytest
-```
-
----
-
-## Стек
-
-| Пакет | Назначение |
-| --- | --- |
-| [aiogram](https://aiogram.dev/) | Telegram Bot API и FSM |
-| [aiogram i18n](https://docs.aiogram.dev/en/latest/utils/i18n.html) | gettext-локализация |
-| [aiosqlite](https://github.com/omnilib/aiosqlite) | асинхронная работа с SQLite |
-| [Pydantic Settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/) | загрузка конфигурации из `.env` |
-| [FFmpeg](https://ffmpeg.org/) | нормализация и склейка видео |
-
-Для горизонтального масштабирования замените `MemoryStorage` на Redis, а временные файлы перенесите в общее S3-совместимое хранилище. Роутеры, сервисы и репозитории уже разделены, поэтому бизнес-логику менять не потребуется.
+[Лицензия MIT](LICENSE)
